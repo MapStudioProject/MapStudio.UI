@@ -264,7 +264,7 @@ namespace MapStudio.UI
                 _mouseDown = false;
             }
 
-            if (IsFocused)
+            if (IsFocused || ImGui.IsWindowHovered())
 
                context.OnMouseMove(mouseInfo, keyInfo, _mouseDown);
 
