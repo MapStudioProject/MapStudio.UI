@@ -677,6 +677,9 @@ namespace MapStudio.UI
 
         private void SaveFileData(IFileFormat fileFormat, string filePath)
         {
+            if (fileFormat is FileEditor fileEditor && !fileEditor.ConfirmSave())
+                return;
+
             fileFormat.FileInfo.FilePath = filePath;
 
             //Apply editor data

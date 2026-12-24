@@ -22,9 +22,15 @@ namespace UIFramework
         ProcessLoading ProcessLoading = null;
 
         public Framework(MainWindow window, GraphicsMode gMode, string asssemblyVersion,
-            string name = "TRACK_STUDIO", int width = 1100, int height = 620) : base(width, height, gMode,
-                             TranslationSource.GetText(name),
-                             GameWindowFlags.Default)
+            string name = "TRACK_STUDIO", int width = 1100, int height = 620) 
+            : base(width,
+                height,
+                gMode,
+                TranslationSource.GetText(name),
+                GameWindowFlags.Default,
+                DisplayDevice.Default,
+                3, 0,
+                GraphicsContextFlags.ForwardCompatible)
         {
             MainWindow = window;
             window.Init(this);

@@ -259,6 +259,11 @@ namespace MapStudio.UI
         }
 
         /// <summary>
+        /// Asks the editor to confirm saving.
+        /// </summary>
+        public virtual bool ConfirmSave() => true;
+
+        /// <summary>
         /// Determines the contents of the help window.
         /// </summary>
         public virtual void DrawHelpWindow()
