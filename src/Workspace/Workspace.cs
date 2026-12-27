@@ -677,6 +677,20 @@ namespace MapStudio.UI
 
         private void SaveFileData(IFileFormat fileFormat, string filePath)
         {
+            //Keep the editor open if saving fails, so no edits are lost
+            try
+            {
+                WriteFileData(fileFormat, filePath);
+            }
+            catch (Exception ex)
+            {
+                ProcessLoading.Instance.IsLoading = false;
+                DialogHandler.ShowException(ex);
+            }
+        }
+
+        private void WriteFileData(IFileFormat fileFormat, string filePath)
+        {
             if (fileFormat is FileEditor fileEditor && !fileEditor.ConfirmSave())
                 return;
 
@@ -709,17 +723,6 @@ namespace MapStudio.UI
                 }
                 editor.Root.Tag = fileFormat;
                 ArchiveEditor.ReloadTree((IArchiveFile)fileFormat, editor.Root);
-            }
-
-            try
-            {
-              
-            }
-            catch (Exception ex)
-            {
-                DialogHandler.ShowException(ex);
-                ProcessLoading.Instance.IsLoading = false;
-                return;
             }
 
             StudioLogger.WriteLine(string.Format(TranslationSource.GetText("SAVED_FILE"), filePath));

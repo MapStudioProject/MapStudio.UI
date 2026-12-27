@@ -52,8 +52,16 @@ namespace MapStudio.UI
         {
             string message = ex.Message.Replace("'", "");
 
-            Clipboard.SetText($"{ex.Message} \n{ex.StackTrace}");
-            TinyFileDialog.MessageBoxErrorOk($"{message} Details copied to clipboard!");
+            Console.WriteLine(ex);
+            //The message should still show if the clipboard is unavailable
+            try
+            {
+                Clipboard.SetText($"{ex.Message} \n{ex.StackTrace}");
+                message += " Details copied to clipboard!";
+            }
+            catch (Exception) { }
+
+            TinyFileDialog.MessageBoxErrorOk(message);
         }
         public static void Show(string name, float width, float height, Action dialogRender, Action<bool> dialogResult)
         {
